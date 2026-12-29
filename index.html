@@ -84,38 +84,44 @@ figcaption{padding-top:10px}
   .text[data-v=about] p{grid-column:1;padding-right:0;align-self:end}
   .text[data-v=about] p:last-child{margin-bottom:22px} /* 마지막 줄이 사진 아래 끝에 앉는다 */
 }
-.back{display:none}
+.bar{display:none}
 .name{position:fixed;left:var(--edge);right:var(--edge);bottom:0;padding:8px 0 var(--edge);background:#fff;display:flex;align-items:flex-end}
 .name::before{content:"";flex:1;height:1px;background:var(--list)} /* 얇은 줄, 글자가 시작하는 자리에서 끊긴다 */
 html[data-about] .name a{display:none} /* 소개에서는 이름을 뺀다 */
 /* 첫 화면에만: 연도 왼쪽에 같은 줄을 세로로. 화면 맨 밑까지 떨어지고, 바닥 줄과는 만나지 않고 틈을 둔다 */
 html:not([data-open]) body::before{content:"";position:fixed;left:calc(var(--edge) - 12px);top:var(--edge);bottom:0;width:1px;background:var(--list)}
-.name a{display:inline-block;text-decoration:none;padding-bottom:10px}.name h1{display:inline}.name a:hover{color:var(--on)}
+.name a{display:inline-block;text-decoration:none;padding-bottom:10px}.name h1{display:inline}@media(hover:hover){.name a:hover{color:var(--on)}}.name a:active{color:var(--on)}
 
+/* 휴대폰: 컴퓨터 화면과 같은 틀. 목록은 촘촘한 한 덩어리, 그림을 열면 켜진 이름이 왼쪽 위에 남고, 이름과 줄은 늘 바닥에 */
 @media(max-width:799px){
-  body{position:relative;min-height:100svh;display:flex;flex-direction:column}
-  html:not([data-open]) body::before{position:absolute}
-  .list{position:static;width:auto;padding:16px var(--edge) 0}
-  .list a{font-size:22px;line-height:44px}
-  .films button{font-size:17.6px;line-height:44px}
-  .cells{grid-template-columns:repeat(4,1fr)}
-  .pane{padding:0 var(--edge) 32px}
-  .work{margin:0;width:auto}.work img{max-width:100%;max-height:none;width:100%}
+  html{-webkit-tap-highlight-color:transparent}
+  .list{position:static;width:auto;padding:20px var(--edge) 0}
+  .list ul+ul{margin-top:26px}
+  .list a,.films button,.bar{font-size:20px;line-height:26px}
+  html:not([data-open]) .pane,html[data-open] .list{display:none}
+  .pane{padding:0 var(--edge) 91px}
+  .bar{display:flex;justify-content:space-between;font-weight:700}
+  .bar h2{padding:20px 0 18px;color:var(--on)}.bar .wall{color:var(--ink)}
+  .bar a{padding:20px 0 18px 48px;color:var(--list);text-decoration:none}.bar a:active{color:var(--on)}
+  .work{margin:0;width:auto}.work img{max-width:100%;max-height:max(300px,calc(100svh - 164px))} /* 그림과 글이 한 화면에 */
+  .work figcaption{display:flex;justify-content:space-between}.tof{padding-right:0} /* film은 오른쪽 끝, 위의 list와 같은 줄에 */
   .two div{display:block}
   .text p{padding-right:0}
-  .step{display:flex;padding-top:8px}.step a{padding:13px 0;min-width:44px;text-decoration:none}.step a[href]:last-child:not(:first-child),.step a:only-child{margin-left:auto;text-align:right}
-  .work:last-of-type .step a:only-child{margin-left:0;text-align:left}
-  .back{display:inline-block;color:var(--list);font-weight:700;font-size:17.6px;line-height:44px;padding:10px 0;text-decoration:none}
-  html:not([data-open]) .pane,html[data-open] .list{display:none}
-  .name{position:static;margin:auto var(--edge) 0;padding:0 0 var(--edge)}
-  .name a{padding:14px 0 10px}
+  /* 영상 목록은 두 줄로 세워 늘 영상 바로 밑에. 글과 바둑판이 그 아래 */
+  .films{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r),auto);grid-template-columns:126px auto;justify-content:start;order:1}
+  .cells,#filmtext{order:2}
+  .cells{grid-template-columns:repeat(4,1fr)}
+  /* 소개: 컴퓨터처럼 사진은 오른쪽 위, 글과 연락처는 왼쪽 아래. 한 화면에 */
+  .text[data-v=about] .st{width:clamp(184px,calc((100svh - 420px)*.7434),100%);margin-left:auto}
+  .name{padding:0 0 var(--edge)}.name a{padding:14px 0 10px}
+  .step{display:block;position:absolute;left:0;bottom:var(--edge)}.step a:last-child{position:absolute;left:126px;bottom:0;padding-right:44px}
 }
 </style></head>
 <body>
 <nav class="list" aria-label="Paintings"><ul id="works"></ul>
 <ul><li><a href="#one-canvas">one canvas</a></li><li><a href="#about">about</a></li></ul></nav>
 
-<main class="pane"><a class="back" href="#list">back to list</a>
+<main class="pane"><div class="bar"><h2 id="here"></h2><a href="#list" aria-label="Back to list">list</a></div>
 <div id="show"></div>
 <section class="text" data-v="one-canvas" hidden>
 <figure><video id="film" src="film.mp4" poster="p/film.jpg" width="1088" height="1020" controls muted loop playsinline preload="none"></video><figcaption id="filmcap"></figcaption></figure>
@@ -129,7 +135,7 @@ html:not([data-open]) body::before{content:"";position:fixed;left:calc(var(--edg
 <p><a href="https://www.instagram.com/psh.ptcl/" target="_blank" rel="noopener">Instagram @psh.ptcl</a><br><a href="mailto:tpgns1226@gmail.com">tpgns1226@gmail.com</a></p>
 </section></main>
 
-<footer class="name"><a href="#list"><h1>Sehoon Park</h1></a></footer>
+<footer class="name"><p class="step" id="step"><a>previous</a><a>next</a></p><a href="#list"><h1>Sehoon Park</h1></a></footer>
 
 <script>
 {
@@ -161,8 +167,9 @@ const F=[
 ['v/cypress','mass 11','1 min 1 s']];
 const FIRST=F.findIndex(x=>x[0]==='film'); // One Canvas를 열면 mass 10부터
 document.documentElement.style.setProperty('--n',W.length); // 영상 목록 높이를 맞추는 줄 수
+document.documentElement.style.setProperty('--r',Math.ceil(F.length/2)); // 휴대폰 영상 목록 줄 수
 document.getElementById('works').innerHTML=W.map(([f,,,t,c,a,b])=>`<li><a${b?' class="wall"':''} href="#${f}" aria-label="${t}, ${c.split(", ")[1]}, ${a}">${t}<span class="yr">${c.split(", ")[1]}</span></a></li>`).join('');
-document.getElementById('show').innerHTML=W.map(([f,w,h,t,c,a,,o],n,_,i=F.findIndex(x=>x[1]===t))=>`<figure class="work${o?' two':''}" data-v="${f}" hidden><div>${o?`<img src="p/${o[0]}.jpg" width="${o[1]}" height="${o[2]}" alt="${o[3]}" loading="lazy" style="flex-grow:${o[1]/o[2]}">`:''}<img src="p/${f}.jpg" width="${w}" height="${h}" alt="${a}"${o?` loading="lazy" style="flex-grow:${w/h}"`:n?'':' fetchpriority="high"'}></div><figcaption>${c}${i<0?'':` <a class="tof" href="#one-canvas" data-i="${i}">film</a>`}</figcaption><p class="step">${n?`<a href="#${W[n-1][0]}">previous</a>`:''}${n<W.length-1?`<a href="#${W[n+1][0]}">next</a>`:''}</p></figure>`).join('');
+document.getElementById('show').innerHTML=W.map(([f,w,h,t,c,a,,o],n,_,i=F.findIndex(x=>x[1]===t))=>`<figure class="work${o?' two':''}" data-v="${f}" hidden><div>${o?`<img src="p/${o[0]}.jpg" width="${o[1]}" height="${o[2]}" alt="${o[3]}" loading="lazy" style="flex-grow:${o[1]/o[2]}">`:''}<img src="p/${f}.jpg" width="${w}" height="${h}" alt="${a}"${o?` loading="lazy" style="flex-grow:${w/h}"`:n?'':' fetchpriority="high"'}></div><figcaption>${c}${i<0?'':` <a class="tof" href="#one-canvas" data-i="${i}">film</a>`}</figcaption></figure>`).join('');
 const views=[...document.querySelectorAll('[data-v]')],ids=views.map(v=>v.dataset.v),links=[...document.querySelectorAll('.list a')],film=document.getElementById('film');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,box=document.getElementById('films');
 box.innerHTML=F.map(([,t],i)=>`<button type="button" data-i="${i}">${t}</button>`).join('');
@@ -218,6 +225,11 @@ const go=e=>{
   if(open)mark(now);
   links.forEach(l=>l.classList.toggle('seen',seen.has(l.hash.slice(1))));
   links.forEach(l=>l.hash==='#'+lit?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));
+  // 휴대폰: 그림 위에 켜진 이름, 바닥에 이전과 다음
+  const on=links.find(l=>l.hash==='#'+now),at=W.findIndex(w=>w[0]===now),here=document.getElementById('here');
+  here.textContent=on?on.firstChild.textContent:'';here.className=on?on.className:'';
+  document.getElementById('step').hidden=at<0;
+  [...document.querySelectorAll('.step a')].forEach((a,i)=>{const w=W[at+(i?1:-1)];a.style.visibility=at>=0&&w?'':'hidden';if(w)a.href='#'+w[0]});
   if(turn)return;
   if(films)pick(want);else film.pause();
   want=FIRST;
