@@ -1,72 +1,236 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sehoon Park</title>
 <meta name="description" content="Sehoon Park, painter in Berlin. Oil paintings, 2023–2026.">
 <link rel="canonical" href="https://parksehoon.studio/">
-<meta property="og:title" content="Sehoon Park"><meta property="og:description" content="Painter in Berlin. Oil paintings, 2023–2026."><meta property="og:type" content="website"><meta property="og:url" content="https://parksehoon.studio/"><meta property="og:image" content="https://parksehoon.studio/p/black.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Sehoon Park">
+<meta property="og:description" content="Painter in Berlin. Oil paintings, 2023–2026.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://parksehoon.studio/">
+<meta property="og:image" content="https://parksehoon.studio/p/black.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23dddedb'/%3E%3Cpath d='M9 4h12l3 24H7z' fill='%23121212'/%3E%3C/svg%3E">
 <style>
-:root{color-scheme:light;--w:#dddedb;--k:#121212;--m:#50514e}
+/* 목록 회색 / 켜진 제목 빨강 / 작은 글씨 / 켜진 영상 파랑 */
+:root{color-scheme:light;--list:#A9A9A9;--on:#F72C0D;--ink:#141414;--film:#1D42AC;--edge:24px;--listw:176px;--gap:110px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--w);color:var(--k);font:17px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
-a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
-img,video{display:block;width:100%;height:auto}
-main,header,footer{padding-left:max(20px,3.2vw,env(safe-area-inset-left));padding-right:max(20px,3.2vw,env(safe-area-inset-right))}
-h1,h2,p{margin:0;font-weight:500}
-h1{font-size:clamp(44px,7.6vw,124px);line-height:.92;letter-spacing:-.045em}
-h2{font-size:clamp(30px,4vw,60px);line-height:1;letter-spacing:-.035em}
-nav{display:flex;flex-wrap:wrap;gap:0 20px}
-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}
-header{padding-top:max(20px,env(safe-area-inset-top));display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:3.2vw;align-items:stretch}
-header .t{display:flex;flex-direction:column;justify-content:space-between;gap:32px}
-header button img{width:auto;max-width:100%;max-height:max(420px,calc(100svh - 48px))}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:zoom-in;display:block;width:100%;text-align:left}
-:focus-visible{outline:3px solid var(--k);outline-offset:4px}
-figure{margin:0}figcaption{font-size:15px;line-height:1.4;padding-top:10px;color:var(--m)}
-.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:3.2vw;row-gap:clamp(48px,7vw,120px);padding-top:clamp(56px,8vw,140px);align-items:end}
-.s{grid-column:span 12;display:grid;grid-template-columns:subgrid;row-gap:28px;align-items:end;padding-top:clamp(16px,3vw,48px)}
-.s h2{grid-column:span 12}.s p{max-width:34em}
-.x{align-self:start}
-dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--w);color:var(--k)}
-dialog img{width:100%;height:calc(100dvh - 64px);object-fit:contain}
-dialog div{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 20px;font-size:15px}
-dialog button{width:auto;min-height:44px;cursor:pointer;flex:none;text-decoration:underline;text-underline-offset:4px}
-footer{padding-top:clamp(56px,8vw,140px);padding-bottom:calc(28px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 3.2vw;align-items:end}
-footer .l{font-size:clamp(24px,3vw,44px);letter-spacing:-.03em;line-height:1.1}
-footer small{font-size:15px;color:var(--m)}
-@media(max-width:640px){
- header{display:flex;flex-direction:column;gap:20px}header .t{order:-1;gap:12px}header button img{width:100%;max-height:none}
- .t .c{display:none}.g>figure,.s>*{grid-column:span 12!important}.g{row-gap:44px}
- .g>figure.h{grid-column:span 6!important}footer{grid-template-columns:1fr}
+body{margin:0;background:#fff;color:var(--ink);font:400 13px/1.45 Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:inherit}
+h1,h2,p,figure,ul{margin:0;padding:0;font-size:inherit;font-weight:inherit;list-style:none}
+img,video{display:block;height:auto}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+[hidden]{display:none!important}
+
+.list{position:fixed;left:var(--edge);top:calc(var(--edge) - 3px);width:var(--listw)}
+.list ul+ul{margin-top:22px}
+.list a{display:block;color:var(--list);font-weight:700;font-size:17.6px;line-height:22px;text-decoration:none;font-variant-numeric:tabular-nums}
+/* 색 글씨는 지금 보는 한 줄뿐 */
+.list a{--c:var(--on)}.list a.wall{--c:var(--ink)}.films button{--c:var(--film)} /* 그림 빨강, 벽에 걸린 사진 검정, 영상 파랑 */
+.list a[aria-current],.list a:active{color:var(--c)}
+:is(#works,.films) .seen:not([aria-current],[aria-pressed=true])::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-radius:50%;background:var(--c);vertical-align:middle;position:relative;top:-1px} /* 본 줄에 남는 점. 그림과 영상에만 */
+.films button{display:block;width:100%;padding:0;border:0;background:none;color:var(--list);font:700 17.6px/22px Helvetica,Arial,sans-serif;text-align:left;cursor:pointer}
+.films button[aria-pressed=true],.films button:active{color:var(--c)}
+@media(hover:hover){
+  .list:has(a:hover) a,.films:has(button:hover) button{color:var(--list)}
+  .list:has(a:hover) a:hover,.films:has(button:hover) button:hover{color:var(--c)}
 }
-@media(min-width:641px){header figcaption{display:none}}
-</style></head><body>
-<header>
-<figure><button data-i="black"><img src="p/black.jpg" width="1073" height="1433" alt="Large black form leaning across a pale beige and grey ground" fetchpriority="high"></button><figcaption>2024–2026, oil on canvas, 80 × 61 cm</figcaption></figure>
-<div class="t"><div><h1>Sehoon<br>Park</h1></div>
-<div><nav aria-label="Main"><a href="#paintings">Paintings</a><a href="#canvas">One canvas</a><a href="#about">About</a><a href="#contact">Contact</a></nav><p class="c" style="font-size:15px;color:var(--m);padding-top:10px">2024–2026, oil on canvas, 80 × 61 cm</p></div></div>
-</header>
-<main><div class="g" id="paintings"></div></main>
-<footer id="contact"><div><h2 style="margin-bottom:20px">Contact</h2><p class="l"><a href="https://www.instagram.com/psh.ptcl/" target="_blank" rel="noopener">Instagram @psh.ptcl</a></p></div><small>Berlin<br>© 2026 Sehoon Park. All images by the artist.</small></footer>
-<dialog id="d" aria-label="Painting, full screen"><div><span id="dc"></span><button id="dx">Close</button></div><img id="di" alt=""></dialog>
+/* 첫 화면에만: 이름 옆에 연도. 영상 목록이 열리는 바로 그 자리 */
+.yr{display:none}.list li{position:relative}
+html:not([data-open]) .yr{display:inline;position:absolute;left:126px;white-space:nowrap}
+/* 영상 목록: One Canvas 바로 오른쪽, 같은 줄에서 시작해 아래로 */
+@media(min-width:800px){.films{position:fixed;left:calc(var(--edge) + 126px);top:calc(var(--edge) - 3px + (var(--n) + 1)*22px);width:110px}}
+
+@media(min-width:800px) and (max-height:460px){.films{top:calc(var(--edge) - 3px)}}
+
+.pane{padding:var(--edge);padding-left:calc(var(--edge) + var(--listw) + var(--gap));padding-bottom:64px}
+.work{width:fit-content;margin-left:auto}
+.work img{max-width:calc(100vw - 2*var(--edge) - var(--listw) - var(--gap));max-height:calc(100svh - 120px);width:auto}
+/* 두 장 붙이기: 같은 캔버스의 예전과 지금을 간격 없이 */
+.two{width:min(100%,calc((100svh - 120px)*2.67))}
+.two div{display:flex;align-items:flex-start}
+.two img{flex:1 1 0;width:0;max-width:none;max-height:none}
+figcaption{padding-top:10px}
+.step{display:none}
+.tof{display:inline-block;margin:-13px 0;padding:13px 12px;color:var(--film);text-decoration:none}
+@media(hover:hover){.tof:hover{text-decoration:underline;text-underline-offset:3px}}
+.text{display:grid;gap:var(--edge);width:min(100%,760px);margin-left:auto}
+.text p{font-size:17.6px;line-height:1.45;max-width:34em;padding-right:90px}
+.text video{width:100%}
+@media(min-width:800px){.text figure:has(video){width:min(100%,calc((100svh - 124px)*1.0667));margin-left:auto}} /* 영상 밑 글이 바닥 줄에 가리지 않게 */
+.text .st{width:min(100%,420px)}
+/* 바둑판: 한 캔버스가 거쳐 온 모습을 간격 없이. 지금 영상에 나오는 칸은 비워 둔다 */
+.cells{display:grid;grid-template-columns:repeat(7,1fr);overflow:hidden;justify-self:end;width:100%}
+.cells button{position:relative;aspect-ratio:4/3;padding:0;border:0;background:none;cursor:pointer}
+.cells span{position:absolute;inset:0 -1px -1px 0;background-size:700% 400%;transition:opacity .4s}
+.cells [aria-current] span{opacity:0}
+.cells button:focus-visible{outline-offset:-4px;outline-color:#fff;z-index:1}
+@media(hover:hover){.cells button:hover span{opacity:.6}.cells [aria-current]:hover span{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cells span{transition:none}}
+@media(min-width:800px){.grid figure:has(video),.grid .cells{width:min(100%,calc((100svh - 178px)*1.0667))}} /* 첫 화면에 바둑판 윗줄이 살짝 걸치게 */
+/* 넓은 화면: 영상 설명을 소개 글과 같은 자리(왼쪽 아래)에. 영상 크기는 그대로 */
+@media(min-width:1280px){
+  .text[data-v=one-canvas]{width:100%;grid-template-columns:minmax(0,1fr) auto;column-gap:40px}
+  .text[data-v=one-canvas] :is(figure,.cells){grid-column:2;width:min(760px,calc((100svh - 124px)*1.0667),calc(100vw - 589px))}
+  .text[data-v=one-canvas].grid :is(figure,.cells){width:min(760px,calc((100svh - 178px)*1.0667),calc(100vw - 589px))}
+  .text[data-v=one-canvas] p{grid-column:1;grid-row:1;align-self:end;padding-right:0;margin-bottom:22px}
+}
+/* 높이가 넉넉하면 글이 영상 목록과 같은 세로줄에서 시작한다 */
+@media(min-width:1280px) and (min-height:720px){.text[data-v=one-canvas] p{margin-left:-160px}}
+/* 소개: 사진은 그림들처럼 오른쪽 위, 글과 연락처는 왼쪽 */
+@media(min-width:1000px){
+  .text[data-v=about]{width:100%;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;column-gap:40px}
+  .text[data-v=about] .st{grid-column:2;grid-row:1/span 2;width:min(calc((100svh - 120px)*.7434),46vw)}
+  .text[data-v=about] p{grid-column:1;padding-right:0;align-self:end}
+  .text[data-v=about] p:last-child{margin-bottom:22px} /* 마지막 줄이 사진 아래 끝에 앉는다 */
+}
+.back{display:none}
+.name{position:fixed;left:var(--edge);right:var(--edge);bottom:0;padding:8px 0 var(--edge);background:#fff;display:flex;align-items:flex-end}
+.name::before{content:"";flex:1;height:1px;background:var(--list)} /* 얇은 줄, 글자가 시작하는 자리에서 끊긴다 */
+html[data-about] .name a{display:none} /* 소개에서는 이름을 뺀다 */
+/* 첫 화면에만: 연도 왼쪽에 같은 줄을 세로로. 화면 맨 밑까지 떨어지고, 바닥 줄과는 만나지 않고 틈을 둔다 */
+html:not([data-open]) body::before{content:"";position:fixed;left:calc(var(--edge) - 12px);top:var(--edge);bottom:0;width:1px;background:var(--list)}
+.name a{display:inline-block;text-decoration:none;padding-bottom:10px}.name h1{display:inline}.name a:hover{color:var(--on)}
+
+@media(max-width:799px){
+  body{position:relative;min-height:100svh;display:flex;flex-direction:column}
+  html:not([data-open]) body::before{position:absolute}
+  .list{position:static;width:auto;padding:16px var(--edge) 0}
+  .list a{font-size:22px;line-height:44px}
+  .films button{font-size:17.6px;line-height:44px}
+  .cells{grid-template-columns:repeat(4,1fr)}
+  .pane{padding:0 var(--edge) 32px}
+  .work{margin:0;width:auto}.work img{max-width:100%;max-height:none;width:100%}
+  .two div{display:block}
+  .text p{padding-right:0}
+  .step{display:flex;padding-top:8px}.step a{padding:13px 0;min-width:44px;text-decoration:none}.step a[href]:last-child:not(:first-child),.step a:only-child{margin-left:auto;text-align:right}
+  .work:last-of-type .step a:only-child{margin-left:0;text-align:left}
+  .back{display:inline-block;color:var(--list);font-weight:700;font-size:17.6px;line-height:44px;padding:10px 0;text-decoration:none}
+  html:not([data-open]) .pane,html[data-open] .list{display:none}
+  .name{position:static;margin:auto var(--edge) 0;padding:0 0 var(--edge)}
+  .name a{padding:14px 0 10px}
+}
+</style></head>
+<body>
+<nav class="list" aria-label="Paintings"><ul id="works"></ul>
+<ul><li><a href="#one-canvas">one canvas</a></li><li><a href="#about">about</a></li></ul></nav>
+
+<main class="pane"><a class="back" href="#list">back to list</a>
+<div id="show"></div>
+<section class="text" data-v="one-canvas" hidden>
+<figure><video id="film" src="film.mp4" poster="p/film.jpg" width="1088" height="1020" controls muted loop playsinline preload="none"></video><figcaption id="filmcap"></figcaption></figure>
+<div class="cells" id="cells" role="group" aria-label="Stages of this canvas, in order" hidden></div>
+<div class="films" id="films" role="group" aria-label="Films"></div>
+<p id="filmtext">Sehoon Park paints on the same canvas for years, covering one painting with the next. His largest canvas began in November 2024 as a field of yellow flowers. It went under black, the black under red, and the red under black again. The earlier paintings remain only in photographs. The film goes through them in order. The canvas is not finished.</p>
+</section>
+<section class="text" data-v="about" hidden>
+<figure class="st"><img src="p/studio-2.jpg" width="1046" height="1407" style="width:100%" loading="lazy" alt="The black painting on a wall, a small pink panel below"><figcaption>Berlin, December 2026</figcaption></figure>
+<p>Sehoon Park is a Korean painter living in Berlin. He is self-taught and works in oil, without a plan or a story set in advance. While he paints he turns the canvas, so the top becomes the side or the bottom.</p>
+<p><a href="https://www.instagram.com/psh.ptcl/" target="_blank" rel="noopener">Instagram @psh.ptcl</a><br><a href="mailto:tpgns1226@gmail.com">tpgns1226@gmail.com</a></p>
+</section></main>
+
+<footer class="name"><a href="#list"><h1>Sehoon Park</h1></a></footer>
+
 <script>
 {
-// 그림: 파일, 가로, 세로, 칸, 글, 설명. 글은 인스타에 직접 쓴 그대로
+// 파일, 가로, 세로, 목록에 보일 제목, 그림 밑 글, 그림 설명
+// 마지막 칸이 1이면 벽에 걸린 사진: 목록에서 검정으로 켜진다
+// 그 뒤에 [파일, 가로, 세로, 설명]을 더 적으면 같은 캔버스의 예전 그림이 왼쪽에 딱 붙어 나온다
+// 비워 둔 번호: mass 01, 10, 12 (그리는 중)
 const W=[
-['white-form',1500,1068,'1/span 8','2023–2026, oil and charcoal on canvas','White form over dark violet grey, with a blue strip below it'],
-['arc',1068,1290,'9/span 4','2024–2026, oil and charcoal on canvas','Grey field above a curved edge, dark red and pale blue below'],
-['two-whites',1063,1599,'2/span 4','2025–2026, oil and charcoal on canvas','Two whitish blocks stacked on black'],
-['white-line',1071,1291,'7/span 6','2024–2026, oil and charcoal on panel','Black field with one white vertical line and a green border'],
-['pour',1054,1397,'1/span 6','2025–2026, oil and charcoal on canvas','Dark rectangles, a white upright line and a white patch with running paint'],
-['red-line',1074,1432,'7/span 3','2025–2026, oil on panel, 24 × 18 cm','Small panel on a wall, pale blue with black and a red stroke','h'],
-['pink',1073,1432,'10/span 3','2025–2026, oil on panel, 18 × 24 cm','Small dusty pink panel with blue edges on a wall','h']];
-const A={black:['2024–2026, oil on canvas, 80 × 61 cm']};
-const fig=([f,w,h,c,t,a,k])=>{A[f]=[t];return `<figure class="${k||''}" style="grid-column:${c}"><button data-i="${f}"><img src="p/${f}.jpg" width="${w}" height="${h}" alt="${a}" loading="lazy"></button><figcaption>${t}</figcaption></figure>`};
-document.getElementById('paintings').innerHTML=W.map(fig).join('')
-+`<section class="s" id="canvas"><h2>One canvas</h2><figure style="grid-column:1/span 8"><video src="film.mp4" poster="p/film.jpg" width="1088" height="1020" controls muted playsinline preload="none"></video><figcaption>One Canvas, silent film, 2 min 5 s</figcaption></figure><p style="grid-column:9/span 4">Sehoon Park paints on the same canvas for years, covering one painting with the next. His largest canvas began in November 2024 as a field of yellow flowers. It went under red, and the red went under black. The earlier paintings remain only in photographs. The film goes through them in order.</p></section>`
-+`<section class="s" id="about"><figure style="grid-column:1/span 5"><img src="p/studio.jpg" width="1074" height="1435" alt="The black painting on a wall, a small pink panel below" loading="lazy"><figcaption>Berlin, December 2026</figcaption></figure><div style="grid-column:7/span 6"><h2 style="margin-bottom:24px">About</h2><p style="font-size:clamp(20px,1.9vw,28px);line-height:1.35">Sehoon Park is a Korean painter living in Berlin. He is self-taught and works in oil, without a plan or a story set in advance. While he paints he turns the canvas, so the top becomes the side or the bottom.</p></div></section>`;
-A.black=['2024–2026, oil on canvas, 80 × 61 cm'];
-const d=document.getElementById('d'),i=document.getElementById('di');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){const m=b.querySelector('img');i.src=m.src;i.alt=m.alt;document.getElementById('dc').textContent=A[b.dataset.i][0];d.showModal()}else if(e.target===d||e.target===i||e.target.id==='dx')d.close()});
+['white-line',1071,1291,'mass 02','mass 02, 2024–2026, oil and charcoal on panel','Black field with one white vertical line and a green border'],
+['pour',1054,1397,'mass 03','mass 03, 2025–2026, oil and charcoal on canvas','Dark rectangles, a white upright line and a white patch with running paint'],
+['arc',1068,1290,'mass 04','mass 04, 2024–2026, oil and charcoal on canvas','Grey field above a curved edge, dark red and pale blue below'],
+['black',1073,1433,'mass 05','mass 05, 2024–2026, oil on canvas, 80 × 61 cm','Large black form leaning across a pale beige and grey ground'],
+['white-form',1500,1068,'mass 06','mass 06, 2023–2026, oil and charcoal on canvas','White form over dark violet grey, with a blue strip below it'],
+['red-line',1074,1432,'mass 07','mass 07, 2025–2026, oil on panel, 24 × 18 cm','Small panel on a wall, pale blue with black and a red stroke',1],
+['pink',1073,1432,'mass 08','mass 08, 2025–2026, oil on panel, 18 × 24 cm','Small dusty pink panel with blue edges on a wall',1],
+['waterline',2000,1488,'mass 09','mass 09, 2023–2026','Pale trapezoid with dark blue strokes hanging from a grey band into black'],
+['cypress',2000,1500,'mass 11','mass 11, 2024–2026','Pale grey and blue shape widening downward between two black forms']];
+// 영상: 파일, 이름, 길이, 그리는 중이면 1, 바둑판 칸마다 [영상 속 시각, 날짜]. 칸 그림은 파일-all.jpg 한 장(7칸 4줄)
+const F=[
+['v/two-whites','mass 01','1 min 9 s',1],
+['v/black','mass 05','54 s'],
+['v/white-form','mass 06','2 min 40 s'],
+['v/snow-village','mass 09','1 min 34 s',0,[
+  [.03,'2023.01'],[4.07,'2023.01'],[7.1,'2023.11'],[10.03,'2024.01'],[13.03,'2024.02'],[16.03,'2024.02'],[19,'2024.02'],
+  [22.07,'2024.03'],[25.03,'2024.03'],[28.07,'2024.03'],[31.03,'2024.03'],[34.03,'2024.03'],[37.03,'2024.03'],[40.07,'2024.04'],
+  [43.03,'2024.04'],[46,'2024.04'],[49.03,'2024.07'],[52.1,'2024.07'],[55.1,'2024.08'],[58,'2024.08'],[61.03,'2025.02'],
+  [64.07,'2025.08'],[67.03,'2026.02'],[70.03,'2026.02'],[79.53,'2026.02'],[82.53,'2026.02'],[85.5,'2026.02'],[88.5,'2026.04']]],
+['film','mass 10','2 min 5 s',1],
+['v/cypress','mass 11','1 min 1 s']];
+const FIRST=F.findIndex(x=>x[0]==='film'); // One Canvas를 열면 mass 10부터
+document.documentElement.style.setProperty('--n',W.length); // 영상 목록 높이를 맞추는 줄 수
+document.getElementById('works').innerHTML=W.map(([f,,,t,c,a,b])=>`<li><a${b?' class="wall"':''} href="#${f}" aria-label="${t}, ${c.split(", ")[1]}, ${a}">${t}<span class="yr">${c.split(", ")[1]}</span></a></li>`).join('');
+document.getElementById('show').innerHTML=W.map(([f,w,h,t,c,a,,o],n,_,i=F.findIndex(x=>x[1]===t))=>`<figure class="work${o?' two':''}" data-v="${f}" hidden><div>${o?`<img src="p/${o[0]}.jpg" width="${o[1]}" height="${o[2]}" alt="${o[3]}" loading="lazy" style="flex-grow:${o[1]/o[2]}">`:''}<img src="p/${f}.jpg" width="${w}" height="${h}" alt="${a}"${o?` loading="lazy" style="flex-grow:${w/h}"`:n?'':' fetchpriority="high"'}></div><figcaption>${c}${i<0?'':` <a class="tof" href="#one-canvas" data-i="${i}">film</a>`}</figcaption><p class="step">${n?`<a href="#${W[n-1][0]}">previous</a>`:''}${n<W.length-1?`<a href="#${W[n+1][0]}">next</a>`:''}</p></figure>`).join('');
+const views=[...document.querySelectorAll('[data-v]')],ids=views.map(v=>v.dataset.v),links=[...document.querySelectorAll('.list a')],film=document.getElementById('film');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,box=document.getElementById('films');
+box.innerHTML=F.map(([,t],i)=>`<button type="button" data-i="${i}">${t}</button>`).join('');
+// 본 것 기억: 이 탭을 닫으면 점이 다 사라진다
+let seen=new Set();try{seen=new Set(JSON.parse(sessionStorage.getItem('seen-dots')||'[]'))}catch{}
+const mark=k=>{seen.add(k);try{sessionStorage.setItem('seen-dots',JSON.stringify([...seen]))}catch{}};
+const wide=matchMedia('(min-width:800px)');
+let now,cur=-1,last;try{last=sessionStorage.getItem('last')}catch{} // last: 휴대폰 목록에서 켜 둘, 방금 보고 온 것
+const cells=document.getElementById('cells');let steps=[],step=-1;
+const lay=()=>{ // 이 영상의 바둑판 깔기
+  const [f,,,,g]=F[cur];steps=g||[];step=-1;cells.hidden=!g;cells.parentNode.classList.toggle('grid',!!g);
+  cells.innerHTML=steps.map(([,d],i)=>`<button type="button" data-i="${i}" aria-label="${i+1} of ${steps.length}, ${d}"><span style="background-image:url(${f}-all.jpg);background-position:${i%7/6*100}% ${(i/7|0)/3*100}%"></span></button>`).join('');
+  hole();
+};
+const hole=()=>{ // 지금 나오는 칸 비우기. 앞 그림에서 넘어오는 중간에 바뀐다
+  if(!steps.length)return;
+  let n=0;steps.forEach(([t],i)=>{if(film.currentTime>=t-.7)n=i});
+  if(n===step)return;step=n;
+  [...cells.children].forEach((b,i)=>i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+};
+film.addEventListener('timeupdate',hole);film.addEventListener('seeking',hole);
+cells.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  film.currentTime=steps[b.dataset.i][0];play();
+  const r=film.getBoundingClientRect();if(r.top+r.height/2<0)film.scrollIntoView({behavior:still?'auto':'smooth',block:'start'});
+});
+const play=()=>{if(!still)film.play().catch(()=>{})};
+const pick=i=>{
+  if(i!==cur){
+    cur=i;const [f,t,d,u]=F[i];mark('film:'+f);
+    film.poster=f==='film'?'p/film.jpg':f+'.jpg';film.src=f+'.mp4';
+    film.setAttribute('aria-label',t+', silent film');
+    document.getElementById('filmcap').textContent=`${t}, ${u?'unfinished, ':''}silent film, ${d}`;
+    document.getElementById('filmtext').hidden=f!=='film'; // 긴 글은 노란 꽃 영상에만
+    [...box.children].forEach((b,n)=>{b.setAttribute('aria-pressed',n===i);b.classList.toggle('seen',seen.has('film:'+F[n][0]))});
+    lay();
+  }
+  play();
+};
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+let want=FIRST; // 그림 밑 Film을 누르면 그 그림의 영상부터
+document.getElementById('show').addEventListener('click',e=>{const a=e.target.closest('.tof');if(a)want=+a.dataset.i});
+const go=e=>{
+  const turn=e?.type==='change'; // 휴대폰을 돌렸을 뿐이면 보던 영상과 자리를 그대로 둔다
+  const h=location.hash.slice(1),open=ids.includes(h);
+  now=open?h:''; // 첫 화면은 목록과 이름만, 그림 없음
+  document.documentElement.toggleAttribute('data-open',open);
+  const films=now==='one-canvas';
+  document.documentElement.toggleAttribute('data-about',now==='about');
+  views.forEach(v=>v.hidden=v.dataset.v!==now);
+  if(open){last=now;try{sessionStorage.setItem('last',now)}catch{}}
+  const lit=open?now:wide.matches?'':last;
+  if(open)mark(now);
+  links.forEach(l=>l.classList.toggle('seen',seen.has(l.hash.slice(1))));
+  links.forEach(l=>l.hash==='#'+lit?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));
+  if(turn)return;
+  if(films)pick(want);else film.pause();
+  want=FIRST;
+  scrollTo(0,0);
+};
+addEventListener('hashchange',go);
+wide.addEventListener('change',go);
+addEventListener('touchstart',()=>{},{passive:true}); // 아이폰에서 누르는 순간 색이 켜지게
+addEventListener('keydown',e=>{
+  if(e.target===film||e.metaKey||e.ctrlKey||e.altKey)return;
+  const d={ArrowRight:1,ArrowLeft:-1}[e.key];
+  if(d)location.hash=ids[((now?ids.indexOf(now):d>0?-1:0)+d+ids.length)%ids.length];
+});
+go();
 }
 </script></body></html>
