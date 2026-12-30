@@ -145,8 +145,8 @@ html:not([data-open]) body::before{content:"";position:fixed;left:calc(var(--edg
 <p id="filmtext">Sehoon Park paints on the same canvas for years, covering one painting with the next. His largest canvas began in November 2024 as a field of yellow flowers. It went under black, the black under red, and the red under black again. The earlier paintings remain only in photographs. The film goes through them in order. The canvas is not finished.</p>
 </section>
 <section class="text" data-v="about" hidden>
-<figure class="st"><img src="p/studio-2.jpg" width="1046" height="1407" style="width:100%" loading="lazy" alt="The black painting on a wall, a small pink panel below"><figcaption>Berlin, December 2026</figcaption></figure>
-<p>Sehoon Park is a Korean painter living in Berlin. He is self-taught and works in oil, without a plan or a story set in advance. While he paints he turns the canvas, so the top becomes the side or the bottom.</p>
+<figure class="st"><img src="p/studio-3.jpg" width="892" height="1200" style="width:100%" loading="lazy" alt="The black painting, mass 05, on a wall"><figcaption>Berlin, December 2026</figcaption></figure>
+<p>Sehoon Park is a Korean painter living in Berlin. He is self-taught and works in oil and charcoal, without a plan or a story set in advance. While he paints he turns the canvas, so the top becomes the side or the bottom.</p>
 <p><a href="https://www.instagram.com/psh.ptcl/" target="_blank" rel="noopener">Instagram @psh.ptcl</a><br><a href="mailto:tpgns1226@gmail.com">tpgns1226@gmail.com</a></p>
 </section></main>
 
@@ -247,7 +247,7 @@ const go=e=>{
   [...document.querySelectorAll('#step a')].forEach((a,i)=>{const w=W[at+(i?1:-1)];a.style.visibility=at>=0&&w?'':'hidden';if(w)a.href='#'+w[0]});
   // 휴대폰 첫 화면에서만 영상을 불러 튼다. 컴퓨터에서는 받지 않는다
   const hero=document.getElementById('hero'),home=!open&&!wide.matches;
-  if(home&&!hero.firstChild)hero.innerHTML='<video src="film.mp4" poster="p/film.jpg" muted loop playsinline preload="none" tabindex="-1"></video>';
+  if(home&&!hero.firstChild)hero.innerHTML='<video src="film-phone.mp4" poster="p/film.jpg" muted loop playsinline preload="none" tabindex="-1"></video>';
   if(hero.firstChild){hero.firstChild.muted=true;if(home&&!matchMedia('(prefers-reduced-motion:reduce)').matches)hero.firstChild.play().catch(()=>{});else hero.firstChild.pause()}
   if(turn)return;
   if(films)pick(want);else film.pause();
